@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Clarence Loredo | CS Student Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        header {
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1rem 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1e293b;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .btn-resume {
+            background: #0f172a;
+            color: white !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .btn-resume:hover {
+            background: #1e293b;
+        }
+
+        .hero {
+            padding: 4rem 0 3rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        .hero-content .highlight {
+            color: #2563eb;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #334155;
+            margin: 1.2rem 0 1.8rem;
+            max-width: 550px;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .tech-badge {
+            background: #eef2ff;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #1e40af;
+        }
+
+        .hero-avatar {
+            background: linear-gradient(145deg, #d9e6ff, #ffffff);
+            border-radius: 50%;
+            width: 220px;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+        }
+
+        .hero-avatar i {
+            font-size: 8rem;
+            color: #2563eb;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 2.5rem 0 1.8rem;
+            border-left: 5px solid #2563eb;
+            padding-left: 1rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+            transition: transform 0.25s ease, box-shadow 0.25s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px -12px rgba(0,0,0,0.15);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 180px;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: #334155;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .project-card h3 {
+            margin: 1rem 1rem 0.4rem;
+            font-size: 1.35rem;
+        }
+
+        .project-card p {
+            margin: 0 1rem 1rem;
+            color: #475569;
+            font-size: 0.9rem;
+        }
+
+        .tech-used {
+            margin: 0 1rem 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tech-used span {
+            background: #e2e8f0;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .skills-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+            border: 1px solid #eef2ff;
+            margin-bottom: 2rem;
+        }
+
+        .skill-category {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .skill-category h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-category ul {
+            list-style: none;
+        }
+
+        .skill-category li {
+            margin: 0.6rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .skill-category i {
+            width: 24px;
+            color: #2563eb;
+        }
+
+        .contact-section {
+            background: white;
+            border-radius: 1.8rem;
+            padding: 2rem;
+            margin: 2rem 0 3rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            border: 1px solid #e2e8f0;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 1rem;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+
+        .btn-submit {
+            background: #0f172a;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-submit:hover {
+            background: #2563eb;
+        }
+
+        #form-status {
+            margin-top: 1rem;
+            font-weight: 500;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: #475569;
+            font-size: 1.5rem;
+            transition: color 0.2s;
+        }
+
+        .social-links a:hover {
+            color: #2563eb;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 2rem;
+            color: #475569;
+        }
+
+        @media (max-width: 700px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .tech-stack {
+                justify-content: center;
+            }
+            .section-title {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">&lt;Clarence Loredo /&gt;</div>
+            <div class="nav-links">
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+                <a href="resume.html" target="_blank" id="resumeBtn" class="btn-resume"><i class="fas fa-file-alt"></i> Resume</a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>CS Student <span class="highlight">crafting code</span> <br>with C++, PHP & modern web</h1>
+                <p>I'm Clarence — passionate about systems programming, backend logic, and creative frontends. Currently diving deep into algorithms & full‑stack development.</p>
+                <div class="tech-stack">
+                    <span class="tech-badge"><i class="fab fa-js"></i> JavaScript</span>
+                    <span class="tech-badge"><i class="fab fa-php"></i> PHP</span>
+                    <span class="tech-badge"><i class="fas fa-code"></i> C++</span>
+                    <span class="tech-badge"><i class="fas fa-database"></i> SQL</span>
+                    <span class="tech-badge"><i class="fab fa-css3-alt"></i> CSS3</span>
+                    <span class="tech-badge"><i class="fab fa-html5"></i> HTML5</span>
+                    <span class="tech-badge"><i class="fas fa-microchip"></i> C</span>
+                </div>
+            </div>
+            <div class="hero-avatar">
+                <i class="fas fa-laptop-code"></i>
+            </div>
+        </section>
+
+        <h2 id="projects" class="section-title"><i class="fas fa-code-branch"></i> Featured projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-img">
+                    <i class="fas fa-chalkboard-user" style="font-size: 4rem;"></i>
+                </div>
+                <h3>EduSync LMS</h3>
+                <p>Full-stack learning platform with PHP & MySQL. Student dashboard, assignment tracker and real-time notifications.</p>
+                <div class="tech-used"><span>PHP</span><span>MySQL</span><span>Tailwind</span><span>JS</span></div>
+            </div>
+            <div class="project-card">
+                <div class="project-img">
+                    <i class="fas fa-chart-line" style="font-size: 4rem;"></i>
+                </div>
+                <h3>Algorithm Visualizer</h3>
+                <p>C++ backend + WebAssembly wrapper. Visualizes sorting & pathfinding algorithms directly in browser.</p>
+                <div class="tech-used"><span>C++</span><span>Emscripten</span><span>HTML/CSS</span><span>Canvas</span></div>
+            </div>
+            <div class="project-card">
+                <div class="project-img">
+                    <i class="fas fa-robot" style="font-size: 4rem;"></i>
+                </div>
+                <h3>Shell Script Monitor</h3>
+                <p>System resource monitor written in C and bash. Displays CPU, memory and process info with interactive TUI.</p>
+                <div class="tech-used"><span>C</span><span>Bash</span></div>
+            </div>
+            <div class="project-card">
+                <div class="project-img">
+                    <i class="fas fa-cart-shopping" style="font-size: 4rem;"></i>
+                </div>
+                <h3>MarketFlow</h3>
+                <p>E‑commerce demo with PHP sessions, product filters, and AJAX cart. Fully responsive UI with vanilla JS.</p>
+                <div class="tech-used"><span>PHP</span><span>JavaScript</span><span>CSS Grid</span><span>REST</span></div>
+            </div>
+        </div>
+
+        <h2 id="skills" class="section-title"><i class="fas fa-cogs"></i> Technical Arsenal</h2>
+        <div class="skills-wrapper">
+            <div class="skill-category">
+                <h3><i class="fas fa-terminal"></i> Languages</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> C (system programming)</li>
+                    <li><i class="fas fa-check-circle"></i> C++ (OOP, STL)</li>
+                    <li><i class="fas fa-check-circle"></i> PHP (backend, PDO)</li>
+                    <li><i class="fab fa-js"></i> JavaScript (ES6+)</li>
+                    <li><i class="fas fa-check-circle"></i> Python (scripting)</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h3><i class="fas fa-globe"></i> Web Tech</h3>
+                <ul>
+                    <li><i class="fab fa-html5"></i> HTML5 & Semantic markup</li>
+                    <li><i class="fab fa-css3-alt"></i> CSS3 / Flex / Grid</li>
+                    <li><i class="fab fa-php"></i> Laravel basics</li>
+                    <li><i class="fas fa-database"></i> MySQL / SQLite</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h3><i class="fas fa-tools"></i> Tools & others</h3>
+                <ul>
+                    <li><i class="fab fa-git-alt"></i> Git & GitHub</li>
+                    <li><i class="fas fa-code"></i> VS Code / Vim</li>
+                    <li><i class="fas fa-cloud"></i> Linux / Bash</li>
+                    <li><i class="fas fa-layer-group"></i> REST APIs</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 id="contact" class="section-title"><i class="fas fa-envelope"></i> Let's connect</h2>
+        <div class="contact-section">
+            <form id="contactForm">
+                <div class="form-group">
+                    <input type="text" id="name" name="name" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" name="email" placeholder="Email address" required>
+                </div>
+                <div class="form-group">
+                    <textarea rows="4" id="message" name="message" placeholder="Message about collaboration, coding or opportunities..." required></textarea>
+                </div>
+                <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Send message</button>
+                <div id="form-status"></div>
+            </form>
+            <p style="margin-top: 1.5rem; font-size: 0.85rem; color:#4b5563; text-align: center;">
+                <i class="fas fa-envelope"></i> Contact me directly: <strong>loredo.clarence.bscs1@gmail.com</strong>
+            </p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Clarence Loredo — Computer Science student | Built with HTML, CSS, JS</p>
+        <div class="social-links">
+            <a href="https://github.com/zorphy12" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="mailto:loredo.clarence.bscs1@gmail.com"><i class="fas fa-envelope"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.querySelectorAll('.nav-links a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if(targetId === "#") return;
+            if(targetId && targetId !== "#" && !targetId.includes('resume.html')) {
+                const targetElem = document.querySelector(targetId);
+                if(targetElem) {
+                    e.preventDefault();
+                    targetElem.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+    });
+
+    const contactForm = document.getElementById('contactForm');
+    const statusDiv = document.getElementById('form-status');
+
+    if (contactForm) {
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            
+            if (!name || !email || !message) {
+                statusDiv.innerHTML = '<span style="color:#dc2626;"><i class="fas fa-exclamation-triangle"></i> Please fill all fields.</span>';
+                return;
+            }
+            if (!email.includes('@') || !email.includes('.')) {
+                statusDiv.innerHTML = '<span style="color:#dc2626;"><i class="fas fa-envelope"></i> Please enter a valid email address.</span>';
+                return;
+            }
+            
+            statusDiv.innerHTML = '<span style="color:#10b981;"><i class="fas fa-check-circle"></i> Thanks for your message! I\'ll get back to you soon.</span>';
+            contactForm.reset();
+            
+            setTimeout(() => {
+                statusDiv.innerHTML = '';
+            }, 5000);
+        });
+    }
+    
+    const footerPara = document.querySelector('footer p');
+    if (footerPara) {
+        const currentYear = new Date().getFullYear();
+        footerPara.innerHTML = `© ${currentYear} Clarence Loredo — Computer Science student | Built with HTML, CSS, JS`;
+    }
+</script>
+
+</body>
+</html>

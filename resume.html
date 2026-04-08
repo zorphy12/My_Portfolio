@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clarence Loredo | Resume</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #eef2f5;
+            color: #1e293b;
+            line-height: 1.5;
+            padding: 2rem;
+        }
+
+        .resume-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* Header Section */
+        .resume-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .resume-header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .resume-header .title {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-bottom: 1rem;
+        }
+
+        .contact-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .contact-bar a, .contact-bar span {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-bar a:hover {
+            color: #60a5fa;
+        }
+
+        .contact-bar i {
+            margin-right: 0.4rem;
+            color: #60a5fa;
+        }
+
+        /* Main Content */
+        .resume-body {
+            padding: 2.5rem;
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #0f172a;
+            border-left: 4px solid #2563eb;
+            padding-left: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        /* Education */
+        .edu-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .edu-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #0f172a;
+        }
+
+        .edu-meta {
+            color: #475569;
+            font-size: 0.85rem;
+            margin: 0.25rem 0 0.5rem;
+        }
+
+        .edu-list {
+            list-style: none;
+            padding-left: 1.2rem;
+        }
+
+        .edu-list li {
+            margin: 0.4rem 0;
+            font-size: 0.9rem;
+            color: #334155;
+        }
+
+        .edu-list li i {
+            color: #2563eb;
+            width: 1.2rem;
+            font-size: 0.8rem;
+        }
+
+        /* Experience */
+        .exp-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 0.3rem;
+        }
+
+        .exp-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #0f172a;
+        }
+
+        .exp-date {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        .exp-company {
+            color: #475569;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .exp-list {
+            list-style: none;
+            padding-left: 1.2rem;
+        }
+
+        .exp-list li {
+            margin: 0.4rem 0;
+            font-size: 0.9rem;
+            color: #334155;
+        }
+
+        .exp-list li i {
+            color: #2563eb;
+            width: 1.2rem;
+            font-size: 0.8rem;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+        }
+
+        .skill-category h4 {
+            font-weight: 600;
+            color: #2563eb;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: #eef2ff;
+            color: #1e40af;
+            padding: 0.25rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Achievements */
+        .achievements-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 0.6rem;
+        }
+
+        .achievements-list li {
+            font-size: 0.9rem;
+            color: #334155;
+        }
+
+        .achievements-list li i {
+            color: #2563eb;
+            width: 1.2rem;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border: none;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .availability {
+            text-align: center;
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #475569;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 1rem;
+            }
+            .resume-header h1 {
+                font-size: 2rem;
+            }
+            .contact-bar {
+                flex-direction: column;
+                gap: 0.5rem;
+                align-items: center;
+            }
+            .exp-header {
+                flex-direction: column;
+            }
+            .resume-body {
+                padding: 1.5rem;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .resume-container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            .contact-bar a {
+                color: #1e293b !important;
+            }
+            .btn-print {
+                display: none;
+            }
+        }
+
+        .btn-print {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #0f172a;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: background 0.2s;
+            z-index: 100;
+        }
+
+        .btn-print:hover {
+            background: #2563eb;
+        }
+    </style>
+</head>
+<body>
+
+<div class="resume-container">
+    <!-- Header -->
+    <div class="resume-header">
+        <h1>Clarence C. Loredo</h1>
+        <div class="title">Computer Science Student & Aspiring Software Engineer</div>
+        <div class="contact-bar">
+            <span><i class="fas fa-map-marker-alt"></i> Phillipines GMA CAVITE</span>
+            <span><i class="fas fa-phone"></i> 09942429213</span>
+            <a href="mailto:clarence.loredo@csun.edu"><i class="fas fa-envelope"></i> loredo.clarence.bscs1@gmail.com</a>
+            <a href="https://github.com/zorphy12" target="_blank"><i class="fab fa-github"></i> github.com/zorphy12</a>
+        </div>
+    </div>
+
+    <!-- Body -->
+    <div class="resume-body">
+        <!-- Education -->
+        <div class="section">
+            <div class="section-title"><i class="fas fa-graduation-cap"></i> Education</div>
+            <div class="edu-item">
+                <div class="edu-title">Bachelor of Science in Computer Science</div>
+                <div class="edu-meta">Philtech Gma Cavite Campus| Expected May 2027</div>
+                <ul class="edu-list">
+                    <li><i class="fas fa-star"></i> GPA: 3.85 / 4.0</li>
+                    <li><i class="fas fa-star"></i> Relevant Coursework: Data Structures & Algorithms, Operating Systems, Database Design, Web Development, logo design, graphic design</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="section">
+            <div class="section-title"><i class="fas fa-briefcase"></i> Experience</div>
+            
+            <div class="exp-item">
+                <div class="exp-header">
+                    <span class="exp-title">Software Development Intern</span>
+                    <span class="exp-date">Summer 2025</span>
+                </div>
+                <div class="exp-company">TechSolutions Inc. | Remote</div>
+                <ul class="exp-list">
+                    <li><i class="fas fa-check-circle"></i> Developed RESTful APIs using PHP and MySQL, handling 20+ monthly requests from frontend applications</li>
+                    <li><i class="fas fa-check-circle"></i> Collaborated with cross-functional teams to integrate backend services with React.js dashboard</li>
+                    <li><i class="fas fa-check-circle"></i> Implemented database indexing and query optimization, reducing response time by 30%</li>
+                    <li><i class="fas fa-check-circle"></i> Wrote unit tests and documentation for internal API endpoints</li>
+                </ul>
+            </div>
+
+            <div class="exp-item">
+                <div class="exp-header">
+                    <span class="exp-title">Teaching Assistant - Intro to Programming (C++)</span>
+                    <span class="exp-date">Jan 2026 – Present</span>
+                </div>
+                <div class="exp-company">Philtech Computer Science Department | GMA, Cavite</div>
+                <ul class="exp-list">
+                    <li><i class="fas fa-check-circle"></i> Assist 25+ students with C++ concepts including pointers, classes, inheritance, and recursion</li>
+                    <li><i class="fas fa-check-circle"></i> Hold weekly office hours and lead lab sessions, improving class average by 12%</li>
+                    <li><i class="fas fa-check-circle"></i> Create supplementary coding exercises and grade programming assignments</li>
+                </ul>
+            </div>
+
+            <div class="exp-item">
+                <div class="exp-header">
+                    <span class="exp-title">Web Developer (Student Worker)</span>
+                    <span class="exp-date">Aug 2025 – Present</span>
+                </div>
+                <div class="exp-company">Philtech Marketing Department | GMA, Cavite</div>
+                <ul class="exp-list">
+                    <li><i class="fas fa-check-circle"></i> Developed and maintained department website using HTML, CSS, JavaScript, and PHP</li>
+                    <li><i class="fas fa-check-circle"></i> Improved site accessibility and mobile responsiveness, increasing user engagement by 25%</li>
+                    <li><i class="fas fa-check-circle"></i> Collaborated with designers to implement new features and fix bugs</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Technical Skills -->
+        <div class="section">
+            <div class="section-title"><i class="fas fa-code"></i> Technical Skills</div>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>Languages</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">C</span>
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">PHP</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">HTML5/CSS3</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>Frameworks & Libraries</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Laravel</span>
+                        <span class="skill-tag">React.js</span>
+                        <span class="skill-tag">Tailwind CSS</span>
+                        <span class="skill-tag">Bootstrap</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>Databases & Tools</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">SQLite</span>
+                        <span class="skill-tag">Git/GitHub</span>
+                        <span class="skill-tag">XAMPP</span>
+                        <span class="skill-tag">VS Code</span>
+                        <span class="skill-tag">Linux/Bash</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>Concepts</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">OOP</span>
+                        <span class="skill-tag">Data Structures</span>
+                        <span class="skill-tag">Algorithms</span>
+                        <span class="skill-tag">REST APIs</span>
+                        <span class="skill-tag">Version Control</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects -->
+        <div class="section">
+            <div class="section-title"><i class="fas fa-folder-open"></i> Featured Projects</div>
+            
+            <div class="exp-item">
+                <div class="exp-header">
+                    <span class="exp-title">EduSync Learning Management System</span>
+                </div>
+                <ul class="exp-list">
+                    <li><i class="fas fa-check-circle"></i> Built full-stack LMS with PHP, MySQL, and Tailwind CSS featuring student dashboard, assignment submission, and grade tracking</li>
+                    <li><i class="fas fa-check-circle"></i> Implemented user authentication, role-based access (admin/instructor/student), and real-time notifications</li>
+                    <li><i class="fas fa-check-circle"></i> Deployed locally with XAMPP and documented API endpoints</li>
+                </ul>
+            </div>
+
+            <div class="exp-item">
+                <div class="exp-header">
+                    <span class="exp-title">Algorithm Visualizer (C++ + WebAssembly)</span>
+                </div>
+                <ul class="exp-list">
+                    <li><i class="fas fa-check-circle"></i> Developed sorting and pathfinding algorithm visualizer using C++ compiled to WebAssembly with Emscripten</li>
+                    <li><i class="fas fa-check-circle"></i> Created interactive canvas-based frontend with JavaScript to demonstrate bubble sort, merge sort, and Dijkstra's algorithm</li>
+                    <li><i class="fas fa-check-circle"></i> Optimized rendering performance for smooth 60fps animations</li>
+                </ul>
+            </div>
+
+            <div class="exp-item">
+                <div class="exp-header">
+                    <span class="exp-title">MarketFlow E‑commerce Platform</span>
+                </div>
+                <ul class="exp-list">
+                    <li><i class="fas fa-check-circle"></i> Built responsive e‑commerce demo with PHP sessions, product filtering, and AJAX-powered shopping cart</li>
+                    <li><i class="fas fa-check-circle"></i> Used MySQL for product database and implemented search functionality</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Achievements & Certifications -->
+        <div class="section">
+            <div class="section-title"><i class="fas fa-trophy"></i> Achievements & Certifications</div>
+            <ul class="achievements-list">
+                <li><i class="fas fa-check-circle"></i> 1st Place – Philtech Gma 2026 (Best Web Application)</li>
+                <li><i class="fas fa-check-circle"></i> Certified "PHP with MySQL" – Coursera to be awarded (2025)</li>
+                <li><i class="fas fa-check-circle"></i> LeetCode 50+ problems solved (Python, C++)</li>
+            </ul>
+        </div>
+
+        <!-- Interests -->
+        <div class="section">
+            <div class="section-title"><i class="fas fa-heart"></i> Interests & Activities</div>
+            <ul class="achievements-list">
+                <li><i class="fas fa-check-circle"></i> Open source contributor on GitHub</li>
+                <li><i class="fas fa-check-circle"></i> Competitive programming (Codeforces, LeetCode)</li>
+                <li><i class="fas fa-check-circle"></i> Mentoring first-year CS students</li>
+                <li><i class="fas fa-check-circle"></i> Building side projects and learning new technologies</li>
+            </ul>
+        </div>
+
+        <hr>
+        <div class="availability">
+            <i class="fas fa-calendar-alt"></i> Available for internships and full-time opportunities starting Summer 2026
+        </div>
+    </div>
+</div>
+
+<button class="btn-print" onclick="window.print()"><i class="fas fa-print"></i> Print / Save as PDF</button>
+
+<script>
+    // Optional: Add smooth behavior or any interactive elements
+    console.log("Resume ready - Clarence Loredo");
+</script>
+
+</body>
+</html>
